@@ -23,15 +23,40 @@
 </form> 
 %>
 
-<%= form_tag("/users", method: "post") do %>
-    <%= label_tag(:n, "username") %>
-    <%= text_field_tag(:n) %>
+<%#= form_tag("/users", method: "post") do %>
+    <%#= label_tag(:n, "username") %>
+    <%#= text_field_tag(:n) %>
     
-    <%= label_tag(:e, "email") %>
-    <%= email_field(:e, "address") %>
+    <%#= label_tag(:e, "email") %>
+    <%#= email_field(:e, "address") %>
     
-    <%= label_tag(:p, "password") %>
-    <%= password_field_tag(:p) %>
+    <%#= label_tag(:p, "password") %>
+    <%#= password_field_tag(:p) %>
 
-    <%= submit_tag("Submit") %>
+    <%#= submit_tag("Submit") %>
+<%# end %>
+
+<%= form_with model: @user do |form| %>
+    <%= form.label :username %>
+    <%= form.text_field :username %>
+    <br>
+    <br>
+    <%= form.label :email %>
+    <%= form.email_field :email %>
+    <br>
+    <br>
+    <%= form.label :pasword %>
+    <%= form.password_field :pasword %>
+    <br>
+    <br>
+    <%= form.submit %>
 <% end %>
+
+
+<%#= form_with model: @user do |form| %>
+    <%#= form.fields :user do |fields| %>
+        <%#= fields.text_field :username , "Hola" %>
+        <%#= fields.email_field :email %>
+        <%#= fields.password_field :pasword %>
+    <%# end %>
+<%# end %>
